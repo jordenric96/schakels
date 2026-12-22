@@ -1,11 +1,11 @@
-const CACHE_NAME = 'bluey-schakel-cache-v2';
+const CACHE_NAME = 'bluey-schakel-cache-v3';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './manifest.json',
-  './icon.svg'
+  './icon.jpg'
 ];
 
 self.addEventListener('install', (event) => {
