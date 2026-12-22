@@ -1,13 +1,13 @@
 {
-  "name": "Vice Chess VI — Schaak Academy",
-  "short_name": "Vice Chess VI",
-  "description": "14-daagse GTA 6-stijl schaakmissies om een bijna 6-jarige spelenderwijs te leren schaken.",
+  "name": "SCHAKEL! — Schaken met Bluey",
+  "short_name": "Schakel!",
+  "description": "14-daags Bluey Schakel-avontuur om spelenderwijs te leren schaken.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b0514",
-  "theme_color": "#0d0618",
+  "background_color": "#56a8e8",
+  "theme_color": "#56a8e8",
   "icons": [
     {
       "src": "./icon.svg",
