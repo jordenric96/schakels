@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0618" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Vice Chess VI" />
+  <title>VICE CHESS VI — 14-Daagse Schaak Academy</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="vice-bg">
+    <div class="sun-glow"></div>
+    <div class="grid-floor"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="brand-main">VICE CHESS</span>
+        <span class="brand-vi">VI</span>
+      </div>
+      <div class="header-actions">
+        <button id="installBtn" class="icon-btn install-pill hidden" title="Installeer als app">
+          📲 Installeer App
+        </button>
+        <button id="parentBtn" class="icon-btn" title="Ouder-instellingen" aria-label="Ouder-instellingen">
+          ⚙️
+        </button>
+      </div>
+    </div>
+
+    <p class="hero-subtitle">14-Daagse Schaak Missies • Van Rookie naar Grandmaster</p>
+
+    <!-- PROGRESS & RANK HUD -->
+    <section class="hud-card">
+      <div class="hud-row">
+        <div>
+          <span class="hud-label">HUIDIGE RANK</span>
+          <div id="rankTitle" class="rank-name">STREET ROOKIE</div>
+        </div>
+        <div class="stars-box" id="starsBox" aria-label="Sterren voortgang">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+      </div>
+
+      <div class="hud-footer">
+        <span id="progressText">0 / 14 Missies voltooid</span>
+        <span id="todayBadge" class="today-badge"></span>
+      </div>
+    </section>
+
+    <div id="iosHint" class="ios-hint hidden">
+      📲 <strong>Tip voor iPhone/iPad:</strong> Tik op <strong>Deel</strong> (vierkantje met pijl) → <strong>Zet op beginscherm</strong> om dit als app te openen!
+      <button id="closeIosHint" class="close-mini" aria-label="Sluiten">✕</button>
+    </div>
+  </header>
+
+  <!-- MISSION LIST -->
+  <main class="container">
+    <div class="section-heading">
+      <h2>MISSIE KAART</h2>
+      <span class="lock-status-pill" id="lockModePill">🔒 Dag-slot AAN</span>
+    </div>
+
+    <div id="missionsGrid" class="missions-grid"></div>
+  </main>
+
+  <!-- ACTIVE MISSION MODAL -->
+  <div id="missionModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span id="mBadge" class="m-badge">MISSIE 01</span>
+          <span id="mDate" class="m-date">di 22 dec</span>
+        </div>
+        <button id="closeModalBtn" class="close-btn" aria-label="Sluiten">✕</button>
+      </div>
+
+      <div class="modal-scroll">
+        <div class="mission-title-wrap">
+          <div id="mPieceIcon" class="big-piece">♜</div>
+          <div>
+            <h2 id="mTitle" class="modal-title"></h2>
+            <p id="mSubtitle" class="modal-subtitle"></p>
+          </div>
+        </div>
+
+        <!-- TIMER BAR -->
+        <div class="timer-card">
+          <div class="timer-info">
+            <span class="timer-label">⏱️ SPEELTIJD ADVIES: <strong id="mDuration"></strong></span>
+            <div id="timerDisplay" class="timer-display">15:00</div>
+          </div>
+          <div class="timer-controls">
+            <button id="timerToggleBtn" class="btn-small cyan">Start</button>
+            <button id="timerResetBtn" class="btn-small ghost">Reset</button>
+          </div>
+        </div>
+
+        <!-- VISUAL MINI CHESSBOARD -->
+        <div class="board-section">
+          <div class="card-kicker">♟️ ZET HET BORD ZO KLAAR</div>
+          <div id="miniBoard" class="mini-board"></div>
+          <p id="mBoardCaption" class="board-caption"></p>
+        </div>
+
+        <!-- GAME EXPLANATION -->
+        <div class="info-block pink-accent">
+          <div class="card-kicker">🎮 HET SPELLETJE: <span id="mGameName"></span></div>
+          <div id="mGameSteps" class="steps-list"></div>
+        </div>
+
+        <!-- KID RULES -->
+        <div class="info-block cyan-accent">
+          <div class="card-kicker">💡 EZELSBRUGGETJES VOOR HEM</div>
+          <ul id="mTips" class="bullet-list"></ul>
+        </div>
+
+        <!-- WHY -->
+        <div class="info-block orange-accent">
+          <div class="card-kicker">🧠 WAAROM DOEN WE DIT? (HET INZICHT)</div>
+          <p id="mWhy" class="body-copy"></p>
+        </div>
+
+        <!-- LEVEL 2 BONUS -->
+        <div class="info-block gold-accent">
+          <div class="card-kicker">🔥 SLIMME-VOS BONUS (LEVEL 2)</div>
+          <p id="mBonus" class="body-copy"></p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="completeMissionBtn" class="btn-complete">
+          ✅ MISSIE VOLTOOID!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARENT SETTINGS MODAL -->
+  <div id="parentModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="parentBackdrop"></div>
+    <div class="modal-sheet small-sheet">
+      <div class="modal-header">
+        <span class="m-badge">🔐 OUDER-PANEEL</span>
+        <button id="closeParentBtn" class="close-btn" aria-label="Sluiten">✕</button>
+      </div>
+
+      <div id="parentGate" class="parent-body">
+        <p class="body-copy">Los even deze som op om de ouder-instellingen te openen (zo kan hij niet stiekem verder klikken):</p>
+        <div id="mathQuestion" class="math-question">7 × 6 = ?</div>
+        <div class="gate-row">
+          <input id="mathAnswer" type="number" inputmode="numeric" placeholder="Antwoord..." class="vice-input" />
+          <button id="unlockParentBtn" class="btn-small cyan">Open</button>
+        </div>
+        <p id="mathError" class="error-text hidden">Oeps, probeer opnieuw!</p>
+      </div>
+
+      <div id="parentControls" class="parent-body hidden">
+        <div class="setting-row">
+          <div>
+            <strong>Datum-slot (1 spel per dag)</strong>
+            <p class="setting-desc">Zet uit als jullie willen testen of een dag extra willen inhalen. Vorige missie blijft wel verplicht.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="dateLockToggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Startdatum (Dag 1)</strong>
+            <p class="setting-desc">Standaard ingesteld op 22 dec 2026.</p>
+          </div>
+          <input type="date" id="startDateInput" class="vice-input date-input" />
+        </div>
+
+        <hr class="vice-hr" />
+
+        <button id="resetProgressBtn" class="btn-danger">
+          🗑️ Reset alle voortgang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GTA MISSION PASSED OVERLAY -->
+  <div id="passedOverlay" class="passed-overlay hidden">
+    <div class="passed-box">
+      <div class="passed-title">MISSION PASSED!</div>
+      <div class="passed-respect">+RESPECT</div>
+      <div id="passedSub" class="passed-sub">Nieuwe missie klaar voor morgen!</div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
