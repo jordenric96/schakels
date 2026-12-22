@@ -1,0 +1,19 @@
+{
+  "name": "Vice Chess VI — Schaak Academy",
+  "short_name": "Vice Chess VI",
+  "description": "14-daagse GTA 6-stijl schaakmissies om een bijna 6-jarige spelenderwijs te leren schaken.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0514",
+  "theme_color": "#0d0618",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
