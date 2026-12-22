@@ -1,121 +1,186 @@
-const STORAGE_KEY = 'vice_chess_vi_v1';
+const STORAGE_KEY = 'bluey_schakel_v1';
 const DEFAULT_START_DATE = '2026-12-22';
+
+// Schattige mini Bluey & Bingo figuurtjes voor op het mini-schaakbord
+function pupSVG(type) {
+  const isBluey = type === 'bluey';
+  const main = isBluey ? '#4b86c9' : '#f49342';
+  const dark = isBluey ? '#223866' : '#c9621a';
+  const snout = isBluey ? '#f2cf9b' : '#ffe3b3';
+  return `
+    <svg viewBox="0 0 64 64" aria-label="${isBluey ? 'Bluey-mannetje' : 'Bingo-mannetje'}">
+      <polygon points="10,28 16,6 28,20" fill="${dark}" stroke="#223866" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="54,28 48,6 36,20" fill="${dark}" stroke="#223866" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="12" y="18" width="40" height="38" rx="14" fill="${main}" stroke="#223866" stroke-width="3"/>
+      <rect x="17" y="34" width="30" height="18" rx="9" fill="${snout}"/>
+      <circle cx="24" cy="30" r="4.2" fill="#fff"/>
+      <circle cx="40" cy="30" r="4.2" fill="#fff"/>
+      <circle cx="24.5" cy="30" r="2.2" fill="#223866"/>
+      <circle cx="39.5" cy="30" r="2.2" fill="#223866"/>
+      <ellipse cx="32" cy="40" rx="5" ry="3.5" fill="#223866"/>
+    </svg>
+  `;
+}
 
 const MISSIONS = [
   {
     id: 1,
     piece: '♜',
-    title: 'Recht door Zee',
-    subtitle: 'Het Schaakbord & De Toren',
-    duration: '10–15 min',
-    minutes: 12,
-    gameName: 'Toren-Muntjesroof & Toren-Tikkertje',
+    title: 'Recht door de Tuin!',
+    subtitle: 'Het Schakelbord & De Toren',
+    duration: '13 min totaal',
+    gameName: 'Bluey-Mannetjes Vangen & Toren-Tikkertje',
     steps: [
-      '<strong>1. Bord-check (2 min):</strong> Leg het bord samen neer. Controleer altijd de gouden regel: <em>wit veld rechtsonder!</em> Leg kort uit dat een bord rechte wegen (rijen & lijnen) heeft.',
-      '<strong>2. Muntjesroof (6 min):</strong> Zet 1 witte Toren in het midden (d4). Leg 6 muntjes, LEGO-blokjes of zwarte pionnen verspreid op het bord. Hoe snel kan hij ze allemaal oprapen? De Toren mag alléén recht vooruit, achteruit of opzij (zoals een plus-teken +), zover hij wil.',
-      '<strong>3. Toren-Tikkertje (5 min):</strong> Jij krijgt 1 zwarte Toren, hij 1 witte Toren. Wie tikt (slaat) als eerste de Toren van de ander? Spreek af: je mag niet in elkaars schietlijn gaan staan, tenzij je zelf slaat!'
+      {
+        title: '1. Schakelbord klaarleggen',
+        minutes: 2,
+        text: 'Leg het bord samen klaar. Controleer altijd de gouden Schakel-regel: <strong>wit veld rechtsonder!</strong> Laat zien dat het bord rechte straten heeft (van links naar rechts en van voor naar achter).'
+      },
+      {
+        title: '2. Bluey-mannetjes vangen!',
+        minutes: 6,
+        text: 'Zet 1 witte Toren in het midden (d4). Zet 6 <strong>Bluey-mannetjes</strong> (speelgoedfiguurtjes of zwarte pionnen als Bluey, Bingo, Muffin & Socks) verspreid op het bord. De Toren rijdt alleen recht vooruit, achteruit of opzij (zoals een +). Hoe snel vangt hij alle Bluey-mannetjes?'
+      },
+      {
+        title: '3. Toren-Tikkertje',
+        minutes: 5,
+        text: 'Jij speelt met 1 zwarte Toren, hij met 1 witte Toren. Wie tikt (slaat) de ander het eerst? Spreek af: kijk goed of je niet recht voor de Toren van papa gaat staan!'
+      }
     ],
     tips: [
-      'De Toren is een snelle politieauto op rechte straten: nooit schuin rijden!',
-      'Kijk altijd eerst naar links, rechts, boven en onder voor je stopt.'
+      'De Toren is net de gezinsauto van Bandit op rechte wegen: nooit schuin rijden!',
+      'Kijk altijd eerst naar links, rechts, boven en onder voor je hem neerzet.'
     ],
-    why: 'De Toren is het meest intuïtieve stuk. Hij leert vandaag het bord lezen (rijen en lijnen) en voelt meteen de spanning van in elkaars aanvalslijn staan.',
-    bonus: 'Leg 8 muntjes op het bord en daag hem uit: kan hij alle 8 muntjes pakken in maximaal 8 zetten (elke zet verplicht een muntje slaan)?',
+    why: 'De Toren is het makkelijkste stuk om mee te starten. Hij leert vandaag het bord lezen (rijen en lijnen) en voelt meteen de spanning van in elkaars aanvalslijn staan.',
+    bonus: 'Zet 8 Bluey-mannetjes op het bord en daag hem uit: kan hij alle 8 mannetjes vangen in precies 8 zetten (elke zet verplicht eentje vangen)?',
     board: {
       pieces: {
         d4: { s: '♜', c: 'w' },
-        d7: { s: '🪙', c: 'coin' },
-        g4: { s: '🪙', c: 'coin' },
-        b4: { s: '🪙', c: 'coin' },
-        d1: { s: '🪙', c: 'coin' }
+        d7: { c: 'bluey' },
+        g4: { c: 'bingo' },
+        b4: { c: 'bluey' },
+        d1: { c: 'bingo' }
       },
-      cyan: ['a4','b4','c4','e4','f4','g4','h4','d1','d2','d3','d5','d6','d7','d8'],
+      hl: ['a4','b4','c4','e4','f4','g4','h4','d1','d2','d3','d5','d6','d7','d8'],
       danger: [],
-      caption: 'De Toren op d4 bestrijkt de hele rechte rij en lijn. Raap alle muntjes op!'
+      caption: 'De Toren op d4 rijdt over alle rechte lijnen. Vang Bluey en Bingo!'
     }
   },
   {
     id: 2,
     piece: '♝',
-    title: 'De Schuinse Sluipschutter',
-    subtitle: 'De Loper & Diagonalen',
-    duration: '10–15 min',
-    minutes: 12,
-    gameName: 'Kleurenblind-Race',
+    title: 'Schuin door het Gras',
+    subtitle: 'De Loper & Schuinse Paden',
+    duration: '14 min totaal',
+    gameName: 'Kleuren-Speurtocht met Bluey',
     steps: [
-      '<strong>1. De Kleur-truc (3 min):</strong> Zet 1 Loper op een donker veld en 1 op een licht veld. Laat hem testen: de donkere Loper blijft <em>voor altijd</em> op donkere velden, de lichte altijd op lichte!',
-      '<strong>2. Schuinse Muntjesroof (6 min):</strong> Zet 1 Loper op d4 en leg 5 muntjes op donkere velden (en 1 stiekem op een licht veld als grapje!). Kan hij ze pakken? Waarom lukt dat ene muntje niet?',
-      '<strong>3. Toren tegen 2 Lopers (5 min):</strong> Hij speelt met zijn 2 Lopers (samen zien ze wél alle kleuren!), jij met 1 Toren. Wie slaat de ander het eerst?'
+      {
+        title: '1. De Kleur-truc ontdekken',
+        minutes: 3,
+        text: 'Zet 1 Loper op een blauw (donker) veld en 1 op een crème (licht) veld. Laat hem ontdekken: de donkere Loper blijft <em>voor altijd</em> op donkere velden, de lichte altijd op lichte!'
+      },
+      {
+        title: '2. Schuinse Bluey-jacht',
+        minutes: 6,
+        text: 'Zet 1 Loper op d4 en verstop 5 <strong>Bluey-mannetjes</strong> op donkere velden — en zet 1 ondeugende Bingo stiekem op een licht veld! Kan hij alle Blueys vangen? Waarom kan deze Loper die ene Bingo niet pakken?'
+      },
+      {
+        title: '3. Toren tegen 2 Lopers',
+        minutes: 5,
+        text: 'Hij krijgt allebei zijn Lopers (samen kunnen ze wél alle kleuren zien!), papa speelt met 1 Toren. Wie tikt de ander als eerste?'
+      }
     ],
     tips: [
-      'De Loper loopt altijd schuin (zoals een kruis X).',
+      'De Loper loopt altijd schuin, zoals een kruis (X).',
       'Kijk naar de kleur onder zijn voeten: van die kleur mag hij nooit afstappen!'
     ],
-    why: 'Schuine lijnen (diagonalen) over het hele bord zien is visueel lastig voor 5/6-jarigen. Door de veldkleur als anker te gebruiken, klikt dit patroon verrassend snel.',
-    bonus: 'Zet 1 Loper op een hoekveld (a1) en leg 4 muntjes op verschillende donkere velden. Kan hij een route uitdenken zonder onnodige stappen?',
+    why: 'Schuine lijnen (diagonalen) overzien is best pittig voor bijna 6-jarigen. Door de veldkleur als houvast te gebruiken, klikt dit patroon verrassend snel.',
+    bonus: 'Zet 1 Loper in de hoek (a1) en plaats 4 Bluey-mannetjes op verschillende donkere velden. Kan hij de kortste route bedenken om ze allemaal te vangen?',
     board: {
       pieces: {
         d4: { s: '♝', c: 'w' },
-        g7: { s: '🪙', c: 'coin' },
-        b6: { s: '🪙', c: 'coin' },
-        f2: { s: '🪙', c: 'coin' }
+        g7: { c: 'bluey' },
+        b6: { c: 'bingo' },
+        f2: { c: 'bluey' }
       },
-      cyan: ['a1','b2','c3','e5','f6','g7','h8','a7','b6','c5','e3','f2','g1'],
+      hl: ['a1','b2','c3','e5','f6','g7','h8','a7','b6','c5','e3','f2','g1'],
       danger: [],
-      caption: 'De donkere Loper beweegt alleen schuin over donkere velden.'
+      caption: 'De donkere Loper sluipt alleen schuin over de blauwe velden om de mannetjes te vangen.'
     }
   },
   {
     id: 3,
     piece: '♛',
-    title: 'De Eindbaas van het Bord',
-    subtitle: 'De Dame (Superkrachten)',
-    duration: '15 min',
-    minutes: 15,
-    gameName: 'Dame-Sterrenslag',
+    title: 'Koningin Chilli (Superkrachten!)',
+    subtitle: 'De Dame — Toren + Loper Samen',
+    duration: '15 min totaal',
+    gameName: 'Sterrenslag & Eindbaas-Duel',
     steps: [
-      '<strong>1. De Fusie (2 min):</strong> Vertel het geheim: de Dame heeft de krachten van de Toren én de Loper samen! Recht én schuin, zover ze wil.',
-      '<strong>2. Opruim-Missie (6 min):</strong> Zet 1 witte Dame op d4 en verspreid 8 zwarte pionnen als stilstaande doelwitten over het bord. Laat hem proberen elke beurt een pion te slaan tot het bord leeg is.',
-      '<strong>3. Eindbaas-Duel (7 min):</strong> Hij heeft 1 Dame, jij hebt 1 Toren + 1 Loper. Wie schakelt de ander uit? Wissel daarna van rol!'
+      {
+        title: '1. Het geheim van de Dame',
+        minutes: 2,
+        text: 'Vertel het geheim (net zoals Chilli de slimste van het huis is!): de Dame heeft de krachten van de Toren én de Loper samen. Recht én schuin, zover ze wil!'
+      },
+      {
+        title: '2. Alle Bluey-mannetjes verzamelen',
+        minutes: 6,
+        text: 'Zet 1 witte Dame op d4 en zet 8 <strong>Bluey-mannetjes</strong> verspreid op het bord. Laat hem proberen om elke beurt een mannetje te vangen tot het hele bord leeg is.'
+      },
+      {
+        title: '3. Samenwerken tegen de Dame',
+        minutes: 7,
+        text: 'Hij speelt met 1 Dame, papa met 1 Toren + 1 Loper. Wie vangt de ander? Wissel na 1 potje van kant!'
+      }
     ],
     tips: [
       'De Dame schiet als een ster in 8 richtingen tegelijk.',
-      'Ze is het sterkste stuk, maar ze mag níet over andere stukken heen springen.'
+      'Ze is supersterk, maar ze mag níet over andere stukken heen springen.'
     ],
-    why: 'Omdat hij de Toren en Loper al kent, voelt de Dame direct logisch. In het duel tegen Toren + Loper ontdekt hij hoe gevaarlijk twee samenwerkende stukken zijn.',
-    bonus: 'Zet 2 eigen pionnen als "muren" in de weg zodat hij om blokkades heen moet denken om de doelwitten te bereiken.',
+    why: 'Omdat hij Toren en Loper al kent, voelt de Dame meteen logisch. In het duel tegen Toren + Loper ontdekt hij dat twee samenwerkende stukken heel gevaarlijk zijn.',
+    bonus: 'Zet 2 eigen pionnen als "tuinhekjes" in de weg zodat hij met de Dame om de obstakels heen moet navigeren om de Bluey-mannetjes te pakken.',
     board: {
       pieces: {
         d4: { s: '♛', c: 'w' },
-        d7: { s: '♟', c: 'b' },
-        g7: { s: '♟', c: 'b' },
-        g4: { s: '♟', c: 'b' },
-        b2: { s: '♟', c: 'b' }
+        d7: { c: 'bluey' },
+        g7: { c: 'bingo' },
+        g4: { c: 'bluey' },
+        b2: { c: 'bingo' }
       },
-      cyan: ['a4','b4','c4','e4','f4','g4','h4','d1','d2','d3','d5','d6','d7','d8','a1','b2','c3','e5','f6','g7','h8','a7','b6','c5','e3','f2','g1'],
+      hl: ['a4','b4','c4','e4','f4','g4','h4','d1','d2','d3','d5','d6','d7','d8','a1','b2','c3','e5','f6','g7','h8','a7','b6','c5','e3','f2','g1'],
       danger: [],
-      caption: 'De Dame combineert alle rechte én schuine lijnen vanuit d4.'
+      caption: 'De Dame kan recht én schuin vanuit d4 om alle Bluey-mannetjes te pakken.'
     }
   },
   {
     id: 4,
     piece: '♟',
-    title: 'De Voetsoldaten-Oorlog',
+    title: 'De Pionnen-Optocht',
     subtitle: 'Alle geheimen van de Pion',
-    duration: '15 min',
-    minutes: 15,
+    duration: '15 min totaal',
     gameName: 'Het Grote Pionnenspel',
     steps: [
-      '<strong>1. De 3 Pion-regels (3 min):</strong> Pionnen lopen 1 stapje <em>recht vooruit</em> (allereerste zet mag 2 stappen), maar ze slaan 1 stapje <em>schuin vooruit</em>! Ze mogen nooit achteruit.',
-      '<strong>2. Opstelling:</strong> Zet enkel de 8 witte pionnen op rij 2 en de 8 zwarte pionnen op rij 7. Geen andere stukken!',
-      '<strong>3. Wie wint? (12 min):</strong> Je wint zodra (a) één van jouw pionnen de overkant haalt (promotie tot Dame!), (b) je alle pionnen van de ander slaat, of (c) de ander geen enkele zet meer kan doen.'
+      {
+        title: '1. De 3 Pion-regels',
+        minutes: 3,
+        text: 'Pionnen zijn kleine dappere pups: ze stappen 1 vakje <em>recht vooruit</em> (de allereerste stap mag 2 vakjes!), maar ze vangen 1 vakje <em>schuin vooruit</em>! Ze lopen nooit achteruit.'
+      },
+      {
+        title: '2. Het Grote Pionnenspel (Ronde 1)',
+        minutes: 6,
+        text: 'Zet enkel de 8 witte pionnen op rij 2 en de 8 zwarte pionnen op rij 7. Je wint zodra (a) één pion de overkant haalt, (b) je alle pionnen van de ander vangt, of (c) de ander vastzit.'
+      },
+      {
+        title: '3. Revanche + Promotie!',
+        minutes: 6,
+        text: 'Wissel van kleur en speel nog een potje! Haalt een pion de overkant? Dan tover je hem meteen om in een sterke Dame!'
+      }
     ],
     tips: [
-      'Lopen = recht vooruit. Slaan = schuin naar voren (als een speer)!',
-      'Twee pionnen recht tegenover elkaar zitten muurvast tegen elkaar aan.'
+      'Lopen = recht vooruit. Vangen = schuin naar voren!',
+      'Twee pionnen neus-aan-neus zitten muurvast tegen elkaar aan.'
     ],
-    why: 'Dit is hét beste beginnersspel ter wereld. Het leert vooruitdenken, doorbreken, pionnen beschermen en het verwarrende verschil tussen lopen en slaan.',
-    bonus: 'Speel een tweede potje waarbij de eerste die de overkant haalt zijn pion écht omruilt voor een Dame en daarmee de resterende pionnen moet opruimen!',
+    why: 'Dit is hét beste beginnersspel in jeugdschaak. Hij leert vooruitdenken, doorbreken, pionnen beschermen en het verschil tussen lopen en slaan.',
+    bonus: 'Speel door ná de overkant: zodra iemand promoveert tot Dame, moet die Dame eerst alle overgebleven pionnen opruimen om echt te winnen!',
     board: {
       pieces: {
         a2:{s:'♟',c:'w'}, b2:{s:'♟',c:'w'}, c2:{s:'♟',c:'w'}, d2:{s:'♟',c:'w'},
@@ -123,91 +188,129 @@ const MISSIONS = [
         a7:{s:'♟',c:'b'}, b7:{s:'♟',c:'b'}, c7:{s:'♟',c:'b'}, d7:{s:'♟',c:'b'},
         e7:{s:'♟',c:'b'}, f7:{s:'♟',c:'b'}, g7:{s:'♟',c:'b'}, h7:{s:'♟',c:'b'}
       },
-      cyan: ['a8','b8','c8','d8','e8','f8','g8','h8'],
+      hl: ['a8','b8','c8','d8','e8','f8','g8','h8'],
       danger: [],
-      caption: '8 witte pionnen vs. 8 zwarte pionnen. Wie haalt als eerste de cyaan eindlijn?'
+      caption: '8 witte pionnen vs. 8 zwarte pionnen. Wie bereikt als eerste de gele eindlijn?'
     }
   },
   {
     id: 5,
     piece: '♚',
-    title: 'De VIP-Bodyguard',
+    title: 'Koning Bandit op de Vlucht',
     subtitle: 'De Koning & Verboden Velden',
-    duration: '15 min',
-    minutes: 15,
-    gameName: 'Koning op de Vlucht',
+    duration: '15 min totaal',
+    gameName: 'Magneet-Koning & Oversteek-Race',
     steps: [
-      '<strong>1. De Magneet-regel (3 min):</strong> De Koning mag in elke richting bewegen, maar slechts 1 stapje tegelijk. Belangrijkste regel: twee Koningen mogen <em>nooit</em> naast elkaar staan (alsof het magneten zijn die elkaar afstoten!).',
-      '<strong>2. Oversteek-Race (5 min):</strong> Zet beide Koningen aan de overkant (e1 en e8). Wie bereikt het snelst de overkant zonder naast de andere Koning te stappen?',
-      '<strong>3. Ontsnap aan de Toren (7 min):</strong> Hij speelt met de witte Koning op e1 en moet naar rij 8 lopen. Jij hebt 1 zwarte Toren op a5. De Koning mag <em>nooit</em> op een veld stappen waar de Toren hem kan slaan!'
+      {
+        title: '1. De Magneet-regel',
+        minutes: 3,
+        text: 'De Koning mag alle kanten op, maar slechts 1 stapje tegelijk. Belangrijkste regel: twee Koningen mogen <em>nooit</em> naast elkaar staan (alsof het magneten zijn die elkaar wegduwen!).'
+      },
+      {
+        title: '2. Oversteek-Race',
+        minutes: 5,
+        text: 'Zet beide Koningen aan de overkant (e1 en e8). Wie bereikt als eerste de overkant zonder naast de andere Koning te stappen?'
+      },
+      {
+        title: '3. Sluip langs de Toren',
+        minutes: 7,
+        text: 'Hij speelt met de witte Koning op e1 en moet een <strong>Bluey-mannetje</strong> op rij 8 redden. Papa heeft 1 zwarte Toren op a5. De Koning mag <em>nooit</em> op een veld stappen waar de Toren hem kan pakken!'
+      }
     ],
     tips: [
-      'De Koning is traag (1 stapje), maar superbelangrijk: hij mag nooit in gevaar stappen.',
-      'Blijf altijd minstens 1 leeg veld weg van de andere Koning.'
+      'De Koning stapt rustig (1 vakje), maar hij mag nooit in gevaar stappen.',
+      'Hou altijd minstens 1 leeg veld tussen de twee Koningen.'
     ],
     why: 'Hier legt hij het directe fundament voor "schaak": leren kijken welke velden veilig zijn en welke velden verboden terrein zijn.',
-    bonus: 'Voeg een tweede Toren of een Loper toe aan jouw kant (stilstaand of bewegend) zodat hij een echte sluiproute naar de overkant moet zoeken.',
+    bonus: 'Zet een extra Loper van papa stil op het bord als bewaker zodat hij een echte geheime sluiproute naar rij 8 moet uitstippelen.',
     board: {
       pieces: {
         e4: { s: '♚', c: 'w' },
-        e6: { s: '♚', c: 'b' }
+        e6: { s: '♚', c: 'b' },
+        h8: { c: 'bluey' }
       },
-      cyan: ['d4','f4','d3','e3','f3'],
+      hl: ['d4','f4','d3','e3','f3'],
       danger: ['d5','e5','f5'],
-      caption: 'De roze velden tussen de Koningen zijn verboden: Koningen raken elkaar nooit!'
+      caption: 'De rode velden tussen de Koningen zijn verboden terrein: Koningen raken elkaar nooit!'
     }
   },
   {
     id: 6,
     piece: '♞',
-    title: 'De Dakenspringer',
-    subtitle: 'Het Paard & De L-Sprong',
-    duration: '15–20 min',
-    minutes: 18,
-    gameName: 'Paardensprong-Labyrint',
+    title: 'Het Springende Paard',
+    subtitle: 'De L-Sprong & Over Hekjes Springen',
+    duration: '18 min totaal',
+    gameName: 'Paardensprong-Jacht op Bluey',
     steps: [
-      '<strong>1. De L-Sprong + Kleurwissel (4 min):</strong> Het Paard is het énige stuk dat over anderen heen mag springen! Regel: <em>2 stappen recht, 1 stap opzij</em>. Supertruc: als je op een donker veld staat, land je ALTIJD op een licht veld (en omgekeerd)!',
-      '<strong>2. Over de Muren (6 min):</strong> Zet het witte Paard op d4 en omring hem met 4 pionnen op d5, c4, e4, d3. Leg 4 muntjes op springvelden (bv. c6, f5, e2, b3). Laat hem eroverheen springen!',
-      '<strong>3. Paard vs. Pionnen (8 min):</strong> Jij hebt 4 zwarte pionnen op rij 7 die naar de overkant willen. Hij heeft 1 Paard op b1 om ze allemaal tegen te houden voor ze promoveren.'
+      {
+        title: '1. De L-Sprong + Kleurwissel',
+        minutes: 4,
+        text: 'Het Paard is het énige stuk dat over anderen heen mag springen! Regel: <em>2 stappen recht, 1 stap opzij</em>. Supertruc: sta je op een blauw veld, dan land je ALTIJD op een licht veld (en omgekeerd)!'
+      },
+      {
+        title: '2. Over de tuinhekjes springen',
+        minutes: 6,
+        text: 'Zet het witte Paard op d4 en zet 4 pionnen rondom hem (d5, c4, e4, d3). Zet 4 <strong>Bluey-mannetjes</strong> op de springvelden (c6, f5, e2, b3). Laat hem eroverheen springen om ze te vangen!'
+      },
+      {
+        title: '3. Paard tegen de Pionnen',
+        minutes: 8,
+        text: 'Papa heeft 4 zwarte pionnen op rij 7 die naar de overkant willen. Hij heeft 1 Paard op b1 om ze allemaal tegen te houden voor ze de overkant halen!'
+      }
     ],
     tips: [
-      'Tel hardop: "1 - 2 - bochtje!"',
-      'Check de kleur: wit → zwart, zwart → wit. Land je op dezelfde kleur? Dan klopt je sprong niet!'
+      'Tel hardop mee: "1 - 2 - bochtje!"',
+      'Kleurcheck: licht → donker, donker → licht. Land je op dezelfde kleur? Dan klopt je sprong niet!'
     ],
-    why: 'Het Paard is de grootste breinbreker. Door hem pas op dag 6 te doen (als alle andere stukken zitten) en de kleurwissel-check mee te geven, voorkomt hij fouten zelf.',
-    bonus: 'Zet 1 Paard op a1 en probeer in zo min mogelijk sprongen naar a2 te komen (dat duurt verrassend genoeg 3 sprongen!).',
+    why: 'Het Paard is de grootste hersenkraker in Schakel. Door het pas op dag 6 te doen met de kleurwissel-truc, kan hij zelf controleren of zijn sprong juist is.',
+    bonus: 'Zet 1 Paard op a1 en een Bingo-mannetje vlak ernaast op a2. Hoeveel sprongen heeft hij nodig om Bingo op a2 te vangen? (Dat zijn er verrassend genoeg 3!)',
     board: {
       pieces: {
         d4: { s: '♞', c: 'w' },
         d5: { s: '♟', c: 'w' },
         c4: { s: '♟', c: 'w' },
         e4: { s: '♟', c: 'w' },
-        d3: { s: '♟', c: 'w' }
+        d3: { s: '♟', c: 'w' },
+        c6: { c: 'bluey' },
+        f5: { c: 'bingo' },
+        e2: { c: 'bluey' },
+        b3: { c: 'bingo' }
       },
-      cyan: ['c6','e6','f5','f3','e2','c2','b3','b5'],
+      hl: ['c6','e6','f5','f3','e2','c2','b3','b5'],
       danger: [],
-      caption: 'Het Paard op d4 (donker) springt over de pionnen heen naar 8 lichte velden.'
+      caption: 'Het Paard op d4 springt over de pionnen heen naar de 8 gele velden om Bluey & Bingo te vangen!'
     }
   },
   {
     id: 7,
     piece: '💎',
-    title: 'Week 1 Finale: Punten-Roof',
+    title: 'Week 1 Finale: Punten-Schatjacht',
     subtitle: 'Alle Stukken Mixen & Stukwaarde',
-    duration: '15–20 min',
-    minutes: 18,
-    gameName: 'De Grote Buit (Zonder Koningen)',
+    duration: '18 min totaal',
+    gameName: 'Schakel-Punten Spel (Zonder Koningen)',
     steps: [
-      '<strong>1. Wat is een stuk waard? (3 min):</strong> Leg de prijskaartjes uit: Pion = <strong>1</strong>, Paard = <strong>3</strong>, Loper = <strong>3</strong>, Toren = <strong>5</strong>, Dame = <strong>9</strong>.',
-      '<strong>2. Opstelling:</strong> Zet per speler dit mini-leger klaar (zonder Koningen!): 4 pionnen (c-f), 1 Toren, 1 Paard en 1 Loper (zie bord).',
-      '<strong>3. Roof-Duel (15 min):</strong> Speel om de beurt. Alles draait om zoveel mogelijk punten veroveren! Na 10 zetten (of als er niets meer valt te pakken) tellen jullie samen de geslagen buit op.'
+      {
+        title: '1. Hoeveel is elk stuk waard?',
+        minutes: 3,
+        text: 'Leer de punten van elk stuk: Pion = <strong>1</strong>, Paard = <strong>3</strong>, Loper = <strong>3</strong>, Toren = <strong>5</strong>, Dame = <strong>9</strong>.'
+      },
+      {
+        title: '2. Mini-Leger Duel (Ronde 1)',
+        minutes: 8,
+        text: 'Zet het mini-leger klaar (zonder Koningen): 4 pionnen (c–f), 1 Toren, 1 Paard en 1 Loper per speler. Speel 10 zetten om de beurt en tel daarna samen hoeveel punten je hebt veroverd!'
+      },
+      {
+        title: '3. Revanche met de Dame erbij!',
+        minutes: 7,
+        text: 'Zet nu ook de sterke Dame (9 punten!) op d1 en d8 erbij en speel een tweede punten-ronde. Wie scoort de meeste punten?'
+      }
     ],
     tips: [
-      'Ruil nooit zomaar een Toren (5) voor een Pion (1) — dat is slechte handel!',
-      'Twee stukken van 3 (Paard + Loper = 6) zijn samen meer waard dan één Toren (5).'
+      'Ruil geen Toren (5) voor een Pion (1) — dat is slechte ruilhandel!',
+      'Een Paard + Loper samen (3 + 3 = 6) zijn meer waard dan 1 Toren (5).'
     ],
-    why: 'Einde van Week 1! Hij past nu alle geleerde bewegingen door elkaar toe zónder de druk van schaakmat, én hij leert rekenen wat een slimme ruil is.',
-    bonus: 'Speel een tweede ronde met de Dame erbij (9 punten) op d1/d8. Wie scoort de meeste punten?',
+    why: 'Einde van Week 1! Hij gebruikt nu alle geleerde stukken door elkaar zonder de stress van schaakmat, én hij leert rekenen wat een slimme ruil is.',
+    bonus: 'Laat hém zelf de punten van alle geslagen stukken aan het einde optellen (geweldige rekenoefening voor een bijna 6-jarige!).',
     board: {
       pieces: {
         a1:{s:'♜',c:'w'}, b1:{s:'♞',c:'w'}, c1:{s:'♝',c:'w'},
@@ -215,9 +318,9 @@ const MISSIONS = [
         h8:{s:'♜',c:'b'}, g8:{s:'♞',c:'b'}, f8:{s:'♝',c:'b'},
         c7:{s:'♟',c:'b'}, d7:{s:'♟',c:'b'}, e7:{s:'♟',c:'b'}, f7:{s:'♟',c:'b'}
       },
-      cyan: [],
+      hl: [],
       danger: [],
-      caption: 'Mini-leger zonder Koningen. Elke geslagen vijand levert keiharde punten op!'
+      caption: 'Mini-leger zonder Koningen. Elke gevangen vijand levert punten op!'
     }
   },
   {
@@ -225,20 +328,31 @@ const MISSIONS = [
     piece: '🛡️',
     title: 'Valstrik of Gratis Buit?',
     subtitle: 'Aanvallen & Verdedigen',
-    duration: '15–20 min',
-    minutes: 16,
-    gameName: 'De Politie-Test',
+    duration: '17 min totaal',
+    gameName: 'De Bodyguard-Check',
     steps: [
-      '<strong>1. Gratis vs. Bewaakt (5 min):</strong> Zet de opstelling van het voorbeeld klaar (witte Dame op d2, zwarte Toren alleen op d6, zwart Paard op f4 bewaakt door zwarte pion op g5). Vraag: <em>Welk stuk mag je veilig stelen?</em> (d6 is gratis! Pak je f4, dan slaat de pion op g5 je Dame terug!).',
-      '<strong>2. Maak nog 3 puzzels (4 min):</strong> Verplaats de zwarte stukken en laat hem telkens scannen: "Staat er een bodyguard achter?"',
-      '<strong>3. Veilig Spelen (8 min):</strong> Speel nog een kort mini-potje (zoals Dag 7), maar voor élke zet stelt hij zichzelf één vraag: <em>"Als ik hier ga staan, kan papa mij slaan?"</em>'
+      {
+        title: '1. Gratis of Bewaakt?',
+        minutes: 5,
+        text: 'Zet het voorbeeld klaar: witte Dame op d2, zwarte Toren alleen op d6, zwart Paard op f4 bewaakt door pion g5. Vraag: <em>Welk stuk mag je veilig pakken?</em> (d6 is gratis! Pak je f4, dan slaat pion g5 jouw Dame terug!)'
+      },
+      {
+        title: '2. 3 Bodyguard-Puzzels',
+        minutes: 4,
+        text: 'Verplaats de zwarte stukken 3 keer en laat hem telkens als een speurder scannen: "Staat er een bodyguard achter verstopt?"'
+      },
+      {
+        title: '3. Veilig Schakel-Potje',
+        minutes: 8,
+        text: 'Speel het mini-leger spelletje van gisteren, maar voor élke zet stelt hij zichzelf hardop één vraag: <em>"Als ik hier ga staan, kan papa mij dan pakken?"</em>'
+      }
     ],
     tips: [
-      'Kijk niet alleen naar wat jíj kan pakken, maar ook naar wie erachter op wacht staat!',
-      'Stukken die samenwerken beschermen elkaar.'
+      'Kijk niet alleen wat jíj kan pakken, maar ook wie erachter op wacht staat!',
+      'Stukken die elkaar dekken zijn beste maatjes.'
     ],
-    why: 'Dit is de grootste sprong in schaakinzicht voor jonge kinderen: stoppen met impulsief slaan en leren kijken naar de tegenzet van de tegenstander.',
-    bonus: 'Laat hem een "aanval + verdediging"-zet bedenken: een eigen stuk dat wordt aangevallen wegzetten óf er een eigen vriendje achter zetten als bodyguard.',
+    why: 'Dit is de grootste sprong in schaakinzicht voor jonge kinderen: stoppen met impulsief slaan en vooruitkijken naar de tegenzet van de ander.',
+    bonus: 'Geef hem een extra punt telkens hij een eigen bedreigd stuk redt door er een eigen "bodyguard" achter te zetten in plaats van weg te lopen!',
     board: {
       pieces: {
         d2: { s: '♛', c: 'w' },
@@ -246,30 +360,41 @@ const MISSIONS = [
         f4: { s: '♞', c: 'b' },
         g5: { s: '♟', c: 'b' }
       },
-      cyan: ['d6'],
+      hl: ['d6'],
       danger: ['f4'],
-      caption: 'Toren op d6 staat onbewaakt (GRATIS!). Paard op f4 wordt bewaakt door pion g5 (VALSTRIK!).'
+      caption: 'Toren op d6 staat onbewaakt (GRATIS!). Paard op f4 heeft een bodyguard op g5 (VALSTRIK!).'
     }
   },
   {
     id: 9,
     piece: '🚨',
-    title: 'SCHAAK! Alarm op het Bord',
-    subtitle: 'De 3 Ontsnappingsroutes',
-    duration: '15–20 min',
-    minutes: 16,
+    title: 'SCHAAK! Alarm in Huis!',
+    subtitle: 'De 3 Reddingsmanieren (W-S-T)',
+    duration: '18 min totaal',
     gameName: 'W-S-T Reddingsactie & Eerste-Schaak-Wint',
     steps: [
-      '<strong>1. De 3 Reddingen (6 min):</strong> Zet het voorbeeld klaar: witte Koning op e1 staat schaak door de zwarte Toren op e8! Laat hem alle 3 de manieren vinden om het op te lossen:<br>• <strong>W</strong>eglopen: Koning stapt opzij (d1, d2, f1, f2).<br>• <strong>S</strong>laan: witte Loper op b5 slaat de Toren op e8!<br>• <strong>T</strong>ussenplaatsen: wit Paard op c3 springt naar e4 als schild!',
-      '<strong>2. Welke is het slimst? (2 min):</strong> Bespreek samen: hier is <em>Slaan</em> met de Loper het allerbeste, want je wint een gratis Toren!',
-      '<strong>3. Eerste-Schaak-Wint (10 min):</strong> Speel met Koning, Toren, Loper, Paard en 4 pionnen. Wie de Koning van de ander als eerste (veilig!) schaak zet, wint de ronde!'
+      {
+        title: '1. De 3 Reddingen ontdekken',
+        minutes: 6,
+        text: 'Zet het bord klaar: witte Koning op e1 staat schaak door zwarte Toren op e8! Laat hem alle 3 de oplossingen vinden:<br>• <strong>W</strong>eglopen: Koning stapt opzij (d1, d2, f1, f2).<br>• <strong>S</strong>laan: witte Loper (b5) slaat de Toren op e8!<br>• <strong>T</strong>ussenplaatsen: wit Paard (c3) springt naar e4 als schild!'
+      },
+      {
+        title: '2. Wat is het allerbeste?',
+        minutes: 2,
+        text: 'Bespreek samen: waarom is <em>Slaan</em> met de Loper hier nog slimmer dan weglopen? (Je wint een gratis Toren van 5 punten!)'
+      },
+      {
+        title: '3. Eerste-Schaak-Wint!',
+        minutes: 10,
+        text: 'Speel met Koning, Toren, Loper, Paard en 4 pionnen. Wie de Koning van de ander als eerste veilig schaak zet, wint de ronde!'
+      }
     ],
     tips: [
       'Onthoud W-S-T: Weglopen, Slaan of Tussenplaatsen.',
-      'Als je Koning schaak staat, MOET je dat eerst oplossen. Je mag niets anders doen!'
+      'Als je Koning schaak staat, MOET je hem eerst redden. Niets anders mag!'
     ],
-    why: 'Beginners rennen bij schaak reflexmatig met hun Koning weg, terwijl de aanvaller slaan of blokkeren vaak veel sterker is.',
-    bonus: 'Vraag hem: bij welk aanvallend stuk werkt "Tussenplaatsen" NOOIT? (Antwoord: het Paard, want dat springt over een blokkade heen!)',
+    why: 'Kinderen lopen bij schaak reflexmatig weg met hun Koning, terwijl de aanvaller slaan of blokkeren vaak veel sterker is.',
+    bonus: 'Raadsel voor slimme pups: bij welk aanvallend stuk werkt "Tussenplaatsen" NOOIT? (Antwoord: het Paard, want dat springt over het schild heen!)',
     board: {
       pieces: {
         e1: { s: '♚', c: 'w' },
@@ -277,9 +402,9 @@ const MISSIONS = [
         b5: { s: '♝', c: 'w' },
         c3: { s: '♞', c: 'w' }
       },
-      cyan: ['d1','f1','d2','f2','e4'],
+      hl: ['d1','f1','d2','f2','e4'],
       danger: ['e2','e3','e5','e6','e7','e8'],
-      caption: 'Alarm! Koning op e1 staat schaak. Kan hij weglopen, blokkeren (e4) of de Toren slaan (b5×e8)?'
+      caption: 'Alarm! Koning op e1 staat schaak. Weglopen, schild op e4, of Toren slaan met b5!'
     }
   },
   {
@@ -287,20 +412,31 @@ const MISSIONS = [
     piece: '🚜',
     title: 'SCHAAKMAT! De Grasmaaier',
     subtitle: 'Echt Winnen met 2 Torens',
-    duration: '15–20 min',
-    minutes: 18,
+    duration: '17 min totaal',
     gameName: 'De Toren-Trap',
     steps: [
-      '<strong>1. Wat is Schaakmat? (2 min):</strong> Schaak waarbij géén enkele van de 3 reddingen (Weglopen, Slaan, Tussenplaatsen) nog werkt. Game Over!',
-      '<strong>2. De Grasmaaier-truc (5 min):</strong> Zet de zwarte Koning in het midden (e5), jouw witte Koning veilig op e1 en twee witte Torens op a2 en b1. Toon het ritme: Toren 1 snijdt een rij af (muur), Toren 2 geeft schaak op de volgende rij. Om beurten duwen ze de Koning rij per rij naar de rand!',
-      '<strong>3. Jij mag het proberen! (10 min):</strong> Hij bestuurt de 2 Torens + Koning, jij probeert met je eenzame zwarte Koning te ontsnappen (en soms zelfs zijn Toren aan te vallen zodat hij hem even naar de andere kant van het bord moet rijden!).'
+      {
+        title: '1. Wat is Schaakmat?',
+        minutes: 2,
+        text: 'Schaak waarbij géén enkele van de 3 reddingen (Weglopen, Slaan, Tussenplaatsen) nog werkt. Gewonnen — voor echt!'
+      },
+      {
+        title: '2. De Grasmaaier-truc voordoen',
+        minutes: 5,
+        text: 'Zet zwarte Koning op e5, witte Koning op e1 en 2 witte Torens op a2 en b1. Toon het ritme: Toren 1 maakt een muur op een rij, Toren 2 geeft een duwtje ("schaak!") op de rij erboven. Stap voor stap naar de rand!'
+      },
+      {
+        title: '3. Nu mag hij papa mat zetten!',
+        minutes: 10,
+        text: 'Hij speelt met 2 Torens + Koning, jij probeert met je eenzame zwarte Koning te ontsnappen (en soms richting zijn Toren te lopen zodat hij hem even naar de andere kant moet rijden!).'
+      }
     ],
     tips: [
-      'Toren 1 houdt de deur dicht, Toren 2 geeft een duwtje ("schaak!").',
-      'Komt de vijandelijke Koning te dicht bij jouw Toren? Rijd je Toren dan helemaal naar de andere zijkant van dezelfde rij!'
+      'Toren 1 houdt de deur dicht, Toren 2 zegt "schaak!" op de volgende rij.',
+      'Komt de vijandelijke Koning te dichtbij? Rijd je Toren helemaal naar de overkant van dezelfde rij!'
     ],
-    why: 'Weten hoe je een gewonnen partij écht afmaakt geeft een gigantische boost in zelfvertrouwen. De 2-Torens-mat is het allermakkelijkste mat-patroon.',
-    bonus: 'Laat hem een stopwatch-record neerzetten: in hoeveel zetten krijgt hij papa schaakmat vanaf het midden?',
+    why: 'Weten hoe je een gewonnen partij echt afmaakt geeft een gigantische boost in zelfvertrouwen. De 2-Torens-mat is het allermakkelijkste mat-patroon.',
+    bonus: 'Zet de timer aan en tel de zetten: in hoeveel zetten kan hij papa schaakmat duwen vanaf het midden?',
     board: {
       pieces: {
         e8: { s: '♚', c: 'b' },
@@ -308,7 +444,7 @@ const MISSIONS = [
         b8: { s: '♜', c: 'w' },
         e2: { s: '♚', c: 'w' }
       },
-      cyan: ['a7','b7','c7','d7','e7','f7','g7','h7'],
+      hl: ['a7','b7','c7','d7','e7','f7','g7','h7'],
       danger: ['a8','c8','d8','e8','f8','g8','h8'],
       caption: 'De Grasmaaier-Mat: Toren a7 sluit rij 7 af, Toren b8 geeft schaakmat op rij 8!'
     }
@@ -318,27 +454,38 @@ const MISSIONS = [
     piece: '💋',
     title: 'Koning-Kus & Pat-Gevaar',
     subtitle: 'Mat met Dame + Koning & Gelijkspel',
-    duration: '15–20 min',
-    minutes: 18,
-    gameName: 'Kusje op de Neus (zonder Pat!)',
+    duration: '18 min totaal',
+    gameName: 'Kusje op de Neus (Zonder Pat!)',
     steps: [
-      '<strong>1. De Koning-Kus (5 min):</strong> Zet zwarte Koning op e8, witte Koning op e6 en witte Dame op d5. Vraag: waar zet de Dame schaakmat vlak voor de neus van de zwarte Koning? (Op <strong>e7</strong>! Zwarte Koning mag de Dame niet slaan omdat de witte Koning haar beschermt!).',
-      '<strong>2. Pas op voor PAT! (4 min):</strong> Laat zien wat er gebeurt als de zwarte Koning op h8 staat en de witte Dame op g6 gaat staan (zonder schaak!). Zwart staat <em>niet</em> schaak, maar kan nergens heen → <strong>PAT = Gelijkspel!</strong>',
-      '<strong>3. Oefenpotje (10 min):</strong> Zwarte Koning op e8, witte Koning op e5, witte Dame op a4. Kan hij eerst zijn Koning dichtbij brengen en dan de kus-mat geven zonder pat te zetten?'
+      {
+        title: '1. De Koning-Kus Mat',
+        minutes: 5,
+        text: 'Zet zwarte Koning op e8, witte Koning op e6 en witte Dame op d5. Vraag: waar zet de Dame schaakmat vlak voor de neus van de zwarte Koning? (Op <strong>e7</strong>! De witte Koning is haar bodyguard!)'
+      },
+      {
+        title: '2. Pas op voor PAT!',
+        minutes: 4,
+        text: 'Toon wat er gebeurt als zwarte Koning op h8 staat en de witte Dame op g6 gaat staan (zonder schaak!). Zwart staat niet schaak, maar kan geen enkele kant op → <strong>PAT = Gelijkspel!</strong>'
+      },
+      {
+        title: '3. Oefenpotje Koning-Kus',
+        minutes: 9,
+        text: 'Start met zwarte Koning op e8, witte Koning op e5 en witte Dame op a4. Kan hij eerst zijn Koning dichterbij brengen en dan de kus-mat geven zonder pat te zetten?'
+      }
     ],
     tips: [
-      'De Dame kan niet alléén mat zetten — ze heeft haar eigen Koning nodig als bodyguard!',
-      'Geef aan de rand altijd schaak óf laat de tegenstander minstens 2 velden ruimte zodat het geen pat wordt.'
+      'De Dame kan niet alléén mat zetten — ze heeft haar eigen Koning nodig als helper!',
+      'Geef aan de rand altijd schaak óf laat minstens 2 velden vrij zodat het geen pat wordt.'
     ],
-    why: 'Kinderen verliezen vaak een compleet gewonnen partij door per ongeluk pat te zetten. Door de Koning-Kus én Pat samen te leren, is hij daarop voorbereid.',
-    bonus: 'Start met de zwarte Koning in het midden (e5) en leer hem de "Paardensprong-schaduw": de Dame volgt de Koning op paardensprong-afstand tot hij in een hoek zit.',
+    why: 'Kinderen geven vaak een compleet gewonnen partij weg door per ongeluk pat te zetten. Door Koning-Kus én Pat samen te oefenen, ziet hij dat gevaar aankomen.',
+    bonus: 'Begin met de zwarte Koning in het midden (e5) en leer de "Paardensprong-truc": de Dame blijft op paardensprong-afstand van de Koning tot die in de hoek zit.',
     board: {
       pieces: {
         e8: { s: '♚', c: 'b' },
         e7: { s: '♛', c: 'w' },
         e6: { s: '♚', c: 'w' }
       },
-      cyan: ['e6','e7'],
+      hl: ['e6','e7'],
       danger: ['d8','f8','d7','f7'],
       caption: 'Koning-Kus Mat! Witte Koning op e6 beschermt de Dame op e7. Zwart kan nergens heen.'
     }
@@ -347,21 +494,32 @@ const MISSIONS = [
     id: 12,
     piece: '🏰',
     title: 'Kasteel Bouwen & Centrum-Baas',
-    subtitle: 'Rokeren & De 3 Openingsregels',
-    duration: '15–20 min',
-    minutes: 16,
-    gameName: 'De Perfecte Start (Eerste 6 Zetten)',
+    subtitle: 'Rokeren & De 3 Gouden Startregels',
+    duration: '18 min totaal',
+    gameName: 'De Perfecte Schakel-Start',
     steps: [
-      '<strong>1. De geheime superzet: Rokeren! (4 min):</strong> Als de weg tussen je Koning en Toren leeg is (en geen van beiden heeft al bewogen), doet de Koning 2 stappen richting Toren en springt de Toren eroverheen. Veilig in het kasteel!',
-      '<strong>2. De 3 Gouden Openingsregels (4 min):</strong><br>1️⃣ Pak het <strong>Centrum</strong> (de 4 middelste velden) met pionnen.<br>2️⃣ Maak <strong>Paarden & Lopers</strong> wakker (naar buiten brengen!).<br>3️⃣ <strong>Rokeer</strong> je Koning veilig weg.',
-      '<strong>3. Bouw-Wedstrijd (10 min):</strong> Zet het hele bord op en speel enkel de eerste 6 à 7 zetten. Daarna geven jullie elkaar een score op 10: wie heeft het beste centrum, de meeste wakkere stukken en een veilig kasteel?'
+      {
+        title: '1. De geheime superzet: Rokeren!',
+        minutes: 4,
+        text: 'Als de weg tussen je Koning en Toren leeg is (en ze hebben nog niet bewogen), stapt de Koning 2 vakjes opzij en springt de Toren over hem heen. Veilig in het kasteel!'
+      },
+      {
+        title: '2. De 3 Gouden Openingsregels',
+        minutes: 4,
+        text: '1️⃣ Pak het <strong>Centrum</strong> (de 4 middelste velden) met pionnen.<br>2️⃣ Maak <strong>Paarden & Lopers</strong> wakker.<br>3️⃣ <strong>Rokeer</strong> je Koning veilig weg.'
+      },
+      {
+        title: '3. Bouw-Wedstrijd (Eerste 6 zetten)',
+        minutes: 10,
+        text: 'Zet het hele bord op en speel alleen de eerste 6 à 7 zetten. Geef elkaar daarna een score op 10: wie heeft het beste centrum, de meeste wakkere stukken en een veilig kasteel?'
+      }
     ],
     tips: [
-      'Laat je Dame in het begin rustig thuis: anders wordt ze opgejaagd door kleine stukken!',
-      'Breng niet één stuk 4 keer naar voren, maar laat heel je team meedoen.'
+      'Laat je Dame in het begin nog even veilig thuis, anders jagen kleine stukken haar weg!',
+      'Laat heel je team meespelen — niet steeds hetzelfde stuk bewegen.'
     ],
-    why: 'Zonder openingsregels schuiven jonge kinderen vaak alleen de buitenste pionnen vooruit. Met deze 3 simpele regels speelt hij meteen met structuur.',
-    bonus: 'Speel het opgezette spel na de 6 openingszetten gewoon nog 10 zetten door en kijk hoe sterk een goed opgebouwde stelling voelt!',
+    why: 'Zonder startregels schuiven jonge kinderen vaak alleen de randpionnen naar voren. Met deze 3 simpele vuistregels speelt hij meteen met een echt plan.',
+    bonus: 'Speel na de 6 openingszetten gewoon nog 10 zetten door en voel hoe fijn een sterke beginopstelling speelt!',
     board: {
       pieces: {
         g1:{s:'♚',c:'w'}, f1:{s:'♜',c:'w'}, a1:{s:'♜',c:'w'}, d1:{s:'♛',c:'w'},
@@ -369,30 +527,41 @@ const MISSIONS = [
         a2:{s:'♟',c:'w'}, b2:{s:'♟',c:'w'}, c2:{s:'♟',c:'w'}, d4:{s:'♟',c:'w'},
         e4:{s:'♟',c:'w'}, f2:{s:'♟',c:'w'}, g2:{s:'♟',c:'w'}, h2:{s:'♟',c:'w'}
       },
-      cyan: ['d4','e4','d5','e5','f1','g1'],
+      hl: ['d4','e4','d5','e5','f1','g1'],
       danger: [],
-      caption: 'Droomstart: pionnen in het centrum, Paard & Loper actief en Koning veilig gerokeerd!'
+      caption: 'Droomstart: pionnen in het centrum, Paard & Loper wakker en Koning veilig gerokeerd!'
     }
   },
   {
     id: 13,
     piece: '⚡',
-    title: 'Twee Vliegen in Eén Klap',
-    subtitle: 'De Slimme Truc: De Vork',
-    duration: '15–20 min',
-    minutes: 18,
+    title: 'Twee in Eén Klap: De Vork!',
+    subtitle: 'Eerste Echte Schakel-Tactiek',
+    duration: '19 min totaal',
     gameName: 'Vork-Jacht & Halve-Armee Duel',
     steps: [
-      '<strong>1. De Koninklijke Vork (5 min):</strong> Zet het voorbeeld op het bord: wit Paard op b5, zwarte Koning op e8, zwarte Toren op a8. Vraag: <em>Naar welk veld kan het Paard springen om ZOWEL de Koning schaak te zetten ALS de Toren aan te vallen?</em> (Antwoord: <strong>c7</strong>! Zwart móét de Koning redden, dus de Toren is gratis buit!).',
-      '<strong>2. Nog 2 Vorken (4 min):</strong> Doe hetzelfde met een witte pion die tegelijk twee zwarte stukken aanvalt, en met een witte Dame die tegelijk Koning en een losse Toren aanvalt.',
-      '<strong>3. Halve-Armee Duel (10 min):</strong> Speel een echte partij tot schaakmat met: Koning, Dame, 1 Toren, 1 Loper, 1 Paard en 6 pionnen per kant. Elke geslaagde dubbele aanval geeft een extra "High Five Bonus"!'
+      {
+        title: '1. De Koninklijke Paarden-Vork',
+        minutes: 5,
+        text: 'Zet klaar: wit Paard op b5, zwarte Koning op e8, zwarte Toren op a8. Vraag: <em>Waar kan het Paard heen springen om ZOWEL de Koning schaak te zetten ALS de Toren aan te vallen?</em> (Antwoord: <strong>c7</strong>! Zwart moet de Koning redden, dus de Toren is gratis!)'
+      },
+      {
+        title: '2. Nog 2 Vork-Puzzels',
+        minutes: 4,
+        text: 'Maak ook een vork met een witte pion die 2 zwarte stukken tegelijk bedreigt, en met een Dame die tegelijk schaak geeft en een los stuk aanvalt.'
+      },
+      {
+        title: '3. Halve-Armee Schakel-Duel',
+        minutes: 10,
+        text: 'Speel een echte partij tot schaakmat met: Koning, Dame, 1 Toren, 1 Loper, 1 Paard en 6 pionnen per speler. Elke dubbele aanval verdient een dikke High Five!'
+      }
     ],
     tips: [
-      'Het Paard is de ultieme ninja voor dubbele aanvallen — bijna niemand ziet hem aankomen!',
-      'Twee dingen tegelijk aanvallen = je tegenstander kan er maar één redden.'
+      'Het Paard is de slimste ninja voor dubbele aanvallen — bijna niemand ziet hem aankomen!',
+      'Twee stukken tegelijk aanvallen = je tegenstander kan er maar één redden.'
     ],
-    why: 'Omdat je zoon snel weg is met dingen, is de Vork de eerste échte schaaktactiek. Dit is het moment waarop kinderen voelen dat ze hun tegenstander te slim af kunnen zijn.',
-    bonus: 'Laat hém zelf een vork-puzzeltje op het bord verzinnen dat papa moet oplossen!',
+    why: 'Voor een slimme bijna 6-jarige is de Vork een magisch moment: hij ontdekt dat je met slimme trucs een tegenstander te slim af kunt zijn.',
+    bonus: 'Laat hém een eigen Vork-puzzel op het bord maken voor papa om op te lossen!',
     board: {
       pieces: {
         c7: { s: '♞', c: 'w' },
@@ -400,30 +569,36 @@ const MISSIONS = [
         a8: { s: '♜', c: 'b' },
         e1: { s: '♚', c: 'w' }
       },
-      cyan: ['c7'],
+      hl: ['c7'],
       danger: ['e8','a8'],
-      caption: 'BOOM! Paard op c7 valt tegelijk Koning (e8) en Toren (a8) aan. Een echte Vork!'
+      caption: 'BOEM! Paard op c7 valt tegelijk Koning (e8) en Toren (a8) aan. Een echte Vork!'
     }
   },
   {
     id: 14,
     piece: '👑',
-    title: 'THE BIG HEIST: De Grote Finale',
-    subtitle: 'Je Eerste Volledige Schaakpartij!',
-    duration: '20–25 min',
-    minutes: 25,
-    gameName: 'Volledige Partij (32 Stukken)',
+    title: 'DE GROTE SCHAKEL-FINALE!',
+    subtitle: 'Je Eerste Volledige Partij (32 Stukken)',
+    duration: '24 min totaal',
+    gameName: 'Echt Schakel Spelen van Begin tot Eind',
     steps: [
-      '<strong>1. Zelf het bord opzetten (4 min):</strong> Laat hém vandaag alle 32 stukken opzetten! Controleer samen: <em>wit veld rechtsonder</em>, Torens in de hoeken, dan Paarden, dan Lopers, en de <strong>Dame op haar eigen kleur</strong> (witte Dame op licht veld d1, zwarte Dame op donker veld d8).',
-      '<strong>2. De Grote Partij (20 min):</strong> Jullie spelen een echte schaakpartij van begin tot eind! Geef hem vooraf <strong>3 Tijdmachine-Fiches</strong> (daarmee mag hij een blunder terugdraaien als hij hem ziet) of speel als papa zonder je eigen Dame om het spannend te houden.',
-      '<strong>3. Huldiging:</strong> Na de partij klikken jullie samen op <em>Missie Voltooid</em> en mag hij zich officieel <strong>LEONIDA GRANDMASTER</strong> noemen!'
+      {
+        title: '1. Zelf het hele bord opzetten',
+        minutes: 4,
+        text: 'Laat hém vandaag alle 32 stukken opzetten! Check samen: <em>wit veld rechtsonder</em>, Torens in de hoeken, dan Paarden, dan Lopers, en de <strong>Dame op haar eigen kleur</strong> (witte Dame op licht d1, zwarte Dame op donker d8).'
+      },
+      {
+        title: '2. De Grote Schakel-Partij!',
+        minutes: 20,
+        text: 'Jullie spelen een echte volledige partij! Geef hem vooraf <strong>3 Bluey-Tijdmachine Fiches</strong> (daarmee mag hij een foutje terugdraaien als hij hem ziet) of speel als papa zonder je eigen Dame om het lekker spannend te houden.'
+      }
     ],
     tips: [
-      'Check elke beurt: 1) Wat bedreigt papa? 2) Staat mijn zet veilig? 3) Kan ik iets gratis slaan of schaak geven?',
-      'Rustig denken is slimmer dan supersnel schuiven!'
+      'Check elke beurt rustig: 1) Wat wil papa pakken? 2) Staat mijn zet veilig? 3) Kan ik iets gratis slaan of schaak geven?',
+      'Rustig denken is altijd slimmer dan supersnel schuiven!'
     ],
-    why: 'Alles uit de afgelopen 2 weken komt nu samen: opstelling, opening, stukwaarde, veilig slaan, tactiek, schaak en schaakmat. Hij kan nu écht schaken!',
-    bonus: 'Vanaf nu kunnen jullie wekelijks een "Revanch-match" spelen: elke keer als hij van papa wint (met handicap), krijgt papa er volgend potje weer een stuk bij!',
+    why: 'Alles uit de afgelopen 2 weken komt nu samen: opstelling, opening, stukwaarde, veilig slaan, tactiek, schaak en schaakmat. Hij kan nu écht Schakel spelen!',
+    bonus: 'Vanaf nu kunnen jullie wekelijks een "Revanch-Schakel" spelen: wint hij van papa (zonder papa\'s Dame), dan krijgt papa de volgende keer een stuk terug!',
     board: {
       pieces: {
         a8:{s:'♜',c:'b'}, b8:{s:'♞',c:'b'}, c8:{s:'♝',c:'b'}, d8:{s:'♛',c:'b'},
@@ -435,7 +610,7 @@ const MISSIONS = [
         a1:{s:'♜',c:'w'}, b1:{s:'♞',c:'w'}, c1:{s:'♝',c:'w'}, d1:{s:'♛',c:'w'},
         e1:{s:'♚',c:'w'}, f1:{s:'♝',c:'w'}, g1:{s:'♞',c:'w'}, h1:{s:'♜',c:'w'}
       },
-      cyan: ['d1','d8'],
+      hl: ['d1','d8'],
       danger: [],
       caption: 'Alle 32 stukken klaar! Onthoud: witte Dame op licht (d1), zwarte Dame op donker (d8).'
     }
@@ -443,20 +618,20 @@ const MISSIONS = [
 ];
 
 const RANKS = [
-  { min: 0,  title: 'STREET ROOKIE',       stars: 0 },
-  { min: 2,  title: 'BOARD SCOUT',         stars: 1 },
-  { min: 5,  title: 'PAWN HUSTLER',        stars: 2 },
-  { min: 8,  title: 'VICE TACTICIAN',      stars: 3 },
-  { min: 11, title: 'CHECKMATE BOSS',      stars: 4 },
-  { min: 14, title: 'LEONIDA GRANDMASTER', stars: 5 }
+  { min: 0,  title: 'KLEINE PUP',        stars: 0 },
+  { min: 2,  title: 'TUIN-SPEURDER',     stars: 1 },
+  { min: 5,  title: 'SCHAKEL-MAATJE',    stars: 2 },
+  { min: 8,  title: 'SLIMME HEELER',     stars: 3 },
+  { min: 11, title: 'SCHAAKMAT-HELD',    stars: 4 },
+  { min: 14, title: 'OPPER-SCHAKELBAAS', stars: 5 }
 ];
 
 // STATE
 let state = loadState();
 let currentMissionId = null;
-let timerInterval = null;
-let timerSecondsLeft = 0;
-let timerRunning = false;
+let stepTimers = [];
+let activeTimerIdx = null;
+let activeTimerInterval = null;
 let deferredPrompt = null;
 let currentMathAnswer = 42;
 
@@ -487,7 +662,7 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-// DATE HELPERS (Local Timezone safe)
+// DATE HELPERS
 function parseYMD(ymd) {
   const [y, m, d] = ymd.split('-').map(Number);
   return new Date(y, m - 1, d);
@@ -502,8 +677,7 @@ function toYMD(date) {
 
 function getMissionDate(index) {
   const start = parseYMD(state.startDate);
-  const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + index);
-  return d;
+  return new Date(start.getFullYear(), start.getMonth(), start.getDate() + index);
 }
 
 function formatShortDate(date) {
@@ -520,26 +694,22 @@ function getTodayYMD() {
 
 // UNLOCK LOGIC
 function getMissionStatus(mission, index) {
-  const isCompleted = state.completed.includes(mission.id);
-  if (isCompleted) return { status: 'completed', reason: '' };
+  if (state.completed.includes(mission.id)) {
+    return { status: 'completed', reason: '' };
+  }
 
-  // Must finish previous mission first
   if (index > 0 && !state.completed.includes(mission.id - 1)) {
     return {
       status: 'locked',
-      reason: `Voltooi eerst Missie ${mission.id - 1}`
+      reason: `Speel eerst Dag ${mission.id - 1}`
     };
   }
 
-  // Date lock check (if enabled)
   const mDate = getMissionDate(index);
-  const mYMD = toYMD(mDate);
-  const todayYMD = getTodayYMD();
-
-  if (state.dateLock && todayYMD < mYMD) {
+  if (state.dateLock && getTodayYMD() < toYMD(mDate)) {
     return {
       status: 'locked',
-      reason: `Ontgrendelt op ${formatShortDate(mDate)}`
+      reason: `Opent op ${formatShortDate(mDate)}`
     };
   }
 
@@ -557,23 +727,22 @@ function renderHUD() {
   const pct = Math.round((count / MISSIONS.length) * 100);
 
   document.getElementById('progressFill').style.width = `${pct}%`;
-  document.getElementById('progressText').textContent = `${count} / ${MISSIONS.length} Missies voltooid`;
+  document.getElementById('progressText').textContent = `${count} / ${MISSIONS.length} Afleveringen voltooid`;
   document.getElementById('todayBadge').textContent = `Vandaag: ${formatShortDate(new Date())}`;
 
-  // Rank & stars
   let currentRank = RANKS[0];
   for (const r of RANKS) {
     if (count >= r.min) currentRank = r;
   }
   document.getElementById('rankTitle').textContent = currentRank.title;
 
-  const stars = document.querySelectorAll('#starsBox span');
-  stars.forEach((s, i) => {
+  document.querySelectorAll('#starsBox span').forEach((s, i) => {
     s.classList.toggle('lit', i < currentRank.stars);
   });
 
-  const pill = document.getElementById('lockModePill');
-  pill.textContent = state.dateLock ? '🔒 Dag-slot AAN' : '🔓 Vrij tempo (Ouder)';
+  document.getElementById('lockModePill').textContent = state.dateLock
+    ? '🔒 Dag-slot AAN'
+    : '🔓 Vrij tempo (Ouder)';
 }
 
 function renderGrid() {
@@ -595,7 +764,7 @@ function renderGrid() {
 
     card.innerHTML = `
       <div class="card-top">
-        <span class="day-pill">MISSIE ${String(m.id).padStart(2, '0')}</span>
+        <span class="day-pill">DAG ${String(m.id).padStart(2, '0')}</span>
         <span class="card-date">${formatShortDate(mDate)}</span>
       </div>
       <div class="card-mid">
@@ -626,7 +795,7 @@ function renderGrid() {
   });
 }
 
-// RENDER MINI CHESSBOARD
+// MINI CHESSBOARD WITH BLUEY & BINGO TOKENS
 function renderMiniBoard(boardData) {
   const el = document.getElementById('miniBoard');
   el.innerHTML = '';
@@ -640,8 +809,8 @@ function renderMiniBoard(boardData) {
       const isLight = (row + col) % 2 === 0;
       sq.className = `sq ${isLight ? 'light' : 'dark'}`;
 
-      if (boardData.cyan && boardData.cyan.includes(coord)) {
-        sq.classList.add('hl-cyan');
+      if (boardData.hl && boardData.hl.includes(coord)) {
+        sq.classList.add('hl-blue');
       }
       if (boardData.danger && boardData.danger.includes(coord)) {
         sq.classList.add('hl-danger');
@@ -649,16 +818,157 @@ function renderMiniBoard(boardData) {
 
       const piece = boardData.pieces && boardData.pieces[coord];
       if (piece) {
-        const span = document.createElement('span');
-        span.textContent = piece.s;
-        span.className =
-          piece.c === 'w' ? 'piece-w' : piece.c === 'b' ? 'piece-b' : 'piece-coin';
-        sq.appendChild(span);
+        if (piece.c === 'bluey' || piece.c === 'bingo') {
+          const wrap = document.createElement('span');
+          wrap.className = 'pup-token';
+          wrap.innerHTML = pupSVG(piece.c);
+          sq.appendChild(wrap);
+        } else {
+          const span = document.createElement('span');
+          span.textContent = piece.s;
+          span.className = piece.c === 'w' ? 'piece-w' : 'piece-b';
+          sq.appendChild(span);
+        }
       }
 
       el.appendChild(sq);
     }
   }
+}
+
+// FORMAT MM:SS
+function formatClock(totalSeconds) {
+  const m = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+  const s = String(totalSeconds % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+// RENDER PER-GAME STEPS & INDIVIDUAL TIMERS
+function renderGameSteps(steps) {
+  stopActiveTimer();
+  stepTimers = steps.map((st) => ({
+    total: st.minutes * 60,
+    left: st.minutes * 60,
+    running: false,
+    finished: false
+  }));
+
+  const container = document.getElementById('mGameSteps');
+  container.innerHTML = '';
+
+  steps.forEach((st, i) => {
+    const card = document.createElement('div');
+    card.className = 'game-step-card';
+    card.id = `step-card-${i}`;
+
+    card.innerHTML = `
+      <div class="step-header">
+        <div class="step-title">${st.title}</div>
+        <div class="step-timer-box">
+          <span class="step-clock" id="step-clock-${i}">${formatClock(stepTimers[i].left)}</span>
+          <button class="btn-tiny start" id="step-toggle-${i}" type="button">▶ Start</button>
+          <button class="btn-tiny reset" id="step-reset-${i}" type="button" title="Timer opnieuw zetten">↺</button>
+        </div>
+      </div>
+      <div class="step-body">${st.text}</div>
+    `;
+
+    container.appendChild(card);
+
+    document.getElementById(`step-toggle-${i}`).addEventListener('click', () => toggleStepTimer(i));
+    document.getElementById(`step-reset-${i}`).addEventListener('click', () => resetStepTimer(i));
+  });
+}
+
+function updateStepTimerUI(i) {
+  const t = stepTimers[i];
+  if (!t) return;
+
+  const card = document.getElementById(`step-card-${i}`);
+  const clock = document.getElementById(`step-clock-${i}`);
+  const btn = document.getElementById(`step-toggle-${i}`);
+  if (!card || !clock || !btn) return;
+
+  clock.textContent = formatClock(t.left);
+  card.classList.toggle('running', t.running);
+  card.classList.toggle('finished', t.finished);
+
+  if (t.running) {
+    btn.textContent = '⏸ Pauze';
+    btn.className = 'btn-tiny pause';
+  } else if (t.finished) {
+    btn.textContent = '▶ Opnieuw';
+    btn.className = 'btn-tiny start';
+  } else if (t.left < t.total) {
+    btn.textContent = '▶ Verder';
+    btn.className = 'btn-tiny start';
+  } else {
+    btn.textContent = '▶ Start';
+    btn.className = 'btn-tiny start';
+  }
+}
+
+function stopActiveTimer() {
+  if (activeTimerInterval) {
+    clearInterval(activeTimerInterval);
+    activeTimerInterval = null;
+  }
+  if (activeTimerIdx !== null && stepTimers[activeTimerIdx]) {
+    stepTimers[activeTimerIdx].running = false;
+    updateStepTimerUI(activeTimerIdx);
+  }
+  activeTimerIdx = null;
+}
+
+function toggleStepTimer(i) {
+  const t = stepTimers[i];
+  if (!t) return;
+
+  // Als deze timer al loopt: pauzeren
+  if (t.running) {
+    stopActiveTimer();
+    return;
+  }
+
+  // Andere lopende timer eerst netjes pauzeren
+  if (activeTimerIdx !== null && activeTimerIdx !== i) {
+    stopActiveTimer();
+  }
+
+  // Als hij al op 00:00 stond, opnieuw vol zetten
+  if (t.left <= 0) {
+    t.left = t.total;
+    t.finished = false;
+  }
+
+  t.running = true;
+  activeTimerIdx = i;
+  updateStepTimerUI(i);
+
+  activeTimerInterval = setInterval(() => {
+    t.left--;
+    if (t.left <= 0) {
+      t.left = 0;
+      t.finished = true;
+      stopActiveTimer();
+      playXylophone(true);
+      showToast(`⏱️ Spelletje ${i + 1} is klaar! Tijd voor de volgende!`);
+    } else {
+      updateStepTimerUI(i);
+    }
+  }, 1000);
+}
+
+function resetStepTimer(i) {
+  const t = stepTimers[i];
+  if (!t) return;
+  if (activeTimerIdx === i) {
+    stopActiveTimer();
+  }
+  t.left = t.total;
+  t.running = false;
+  t.finished = false;
+  updateStepTimerUI(i);
 }
 
 // MISSION MODAL
@@ -667,34 +977,30 @@ function openMissionModal(m, idx) {
   const mDate = getMissionDate(idx);
   const isDone = state.completed.includes(m.id);
 
-  document.getElementById('mBadge').textContent = `MISSIE ${String(m.id).padStart(2, '0')}`;
+  document.getElementById('mBadge').textContent = `DAG ${String(m.id).padStart(2, '0')}`;
   document.getElementById('mDate').textContent = formatShortDate(mDate);
   document.getElementById('mPieceIcon').textContent = m.piece;
   document.getElementById('mTitle').textContent = m.title;
   document.getElementById('mSubtitle').textContent = m.subtitle;
-  document.getElementById('mDuration').textContent = m.duration;
+  document.getElementById('mDurationBadge').textContent = `⏱️ ${m.duration}`;
   document.getElementById('mGameName').textContent = m.gameName;
   document.getElementById('mBoardCaption').textContent = m.board.caption;
   document.getElementById('mWhy').textContent = m.why;
   document.getElementById('mBonus').textContent = m.bonus;
-
-  document.getElementById('mGameSteps').innerHTML = m.steps
-    .map((s) => `<p>${s}</p>`)
-    .join('');
 
   document.getElementById('mTips').innerHTML = m.tips
     .map((t) => `<li>${t}</li>`)
     .join('');
 
   renderMiniBoard(m.board);
-  setupTimer(m.minutes);
+  renderGameSteps(m.steps);
 
   const btn = document.getElementById('completeMissionBtn');
   if (isDone) {
-    btn.textContent = '✅ MISSIE AL VOLTOOID (KLIK OM OPNIEUW TE VIEREN)';
+    btn.textContent = '⭐ AL VOLTOOID! (KLIK OM OPNIEUW TE VIEREN)';
     btn.classList.add('done-state');
   } else {
-    btn.textContent = '✅ MISSIE VOLTOOID!';
+    btn.textContent = '🎉 HOERA! VANDAAG VOLTOOID!';
     btn.classList.remove('done-state');
   }
 
@@ -703,128 +1009,80 @@ function openMissionModal(m, idx) {
 }
 
 function closeMissionModal() {
-  stopTimer();
+  stopActiveTimer();
   document.getElementById('missionModal').classList.add('hidden');
   document.body.style.overflow = '';
 }
 
-// TIMER
-function setupTimer(minutes) {
-  stopTimer();
-  timerSecondsLeft = minutes * 60;
-  updateTimerDisplay();
-  document.getElementById('timerToggleBtn').textContent = 'Start';
-}
-
-function updateTimerDisplay() {
-  const m = String(Math.floor(timerSecondsLeft / 60)).padStart(2, '0');
-  const s = String(timerSecondsLeft % 60).padStart(2, '0');
-  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
-}
-
-function toggleTimer() {
-  if (timerRunning) {
-    stopTimer();
-    document.getElementById('timerToggleBtn').textContent = 'Hervat';
-  } else {
-    if (timerSecondsLeft <= 0) {
-      const m = MISSIONS.find((x) => x.id === currentMissionId);
-      timerSecondsLeft = (m ? m.minutes : 15) * 60;
-    }
-    timerRunning = true;
-    document.getElementById('timerToggleBtn').textContent = 'Pauze';
-    timerInterval = setInterval(() => {
-      timerSecondsLeft--;
-      updateTimerDisplay();
-      if (timerSecondsLeft <= 0) {
-        stopTimer();
-        playChime(true);
-        showToast('⏱️ Tijd is om! Super goed gespeeld!');
-        document.getElementById('timerToggleBtn').textContent = 'Start';
-      }
-    }, 1000);
-  }
-}
-
-function stopTimer() {
-  timerRunning = false;
-  if (timerInterval) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
-}
-
-// COMPLETE MISSION + GTA ANIMATION
+// COMPLETE MISSION + BLUEY CELEBRATION
 function completeCurrentMission() {
   if (!currentMissionId) return;
-  const alreadyDone = state.completed.includes(currentMissionId);
-  if (!alreadyDone) {
+  if (!state.completed.includes(currentMissionId)) {
     state.completed.push(currentMissionId);
     saveState();
   }
 
   closeMissionModal();
   renderAll();
-  triggerMissionPassed(currentMissionId);
+  triggerCelebration(currentMissionId);
 }
 
-function triggerMissionPassed(id) {
+function triggerCelebration(id) {
   const overlay = document.getElementById('passedOverlay');
   const sub = document.getElementById('passedSub');
 
   if (id === MISSIONS.length) {
-    sub.textContent = '👑 ALLE 14 MISSIES VOLTOOID! JE BENT EEN SCHAAKBAAS!';
+    sub.textContent = '👑 ALLE 14 AFLEVERINGEN KLAAR! OPPER-SCHAKELBAAS!';
   } else if (state.dateLock) {
     const nextDate = getMissionDate(id);
-    const nextYMD = toYMD(nextDate);
     sub.textContent =
-      getTodayYMD() >= nextYMD
-        ? `Missie ${id + 1} is nu ontgrendeld!`
-        : `Missie ${id + 1} ontgrendelt op ${formatShortDate(nextDate)}!`;
+      getTodayYMD() >= toYMD(nextDate)
+        ? `Dag ${id + 1} staat nu voor je open!`
+        : `Dag ${id + 1} opent op ${formatShortDate(nextDate)}!`;
   } else {
-    sub.textContent = `Missie ${id + 1} staat nu voor je klaar!`;
+    sub.textContent = `Dag ${id + 1} staat nu klaar om te spelen!`;
   }
 
   overlay.classList.remove('hidden');
-  playChime(false);
+  playXylophone(false);
 
   setTimeout(() => {
     overlay.classList.add('hidden');
   }, 2700);
 }
 
-// WEB AUDIO RETRO GTA CHIME
-function playChime(isTimerEnd) {
+// VROLIJK BLUEY XYLOFOON DEUNTJE
+function playXylophone(isTimerEnd) {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     const ctx = new AudioCtx();
     const notes = isTimerEnd
-      ? [523.25, 659.25, 783.99]
-      : [261.63, 329.63, 392.0, 523.25, 659.25];
+      ? [523.25, 659.25, 783.99, 1046.5]
+      : [392.0, 523.25, 659.25, 783.99, 1046.5];
 
     notes.forEach((freq, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = isTimerEnd ? 'sine' : 'triangle';
+      osc.type = 'sine';
       osc.frequency.value = freq;
-      const start = ctx.currentTime + i * 0.09;
+      const start = ctx.currentTime + i * 0.085;
       gain.gain.setValueAtTime(0.001, start);
-      gain.gain.exponentialRampToValueAtTime(0.18, start + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+      gain.gain.exponentialRampToValueAtTime(0.22, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.38);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(start);
-      osc.stop(start + 0.46);
+      osc.stop(start + 0.4);
     });
   } catch (e) {
-    // Audio optional
+    // Geluid is optioneel
   }
 }
 
 // PARENT PANEL
 function openParentModal() {
-  const a = Math.floor(Math.random() * 5) + 6; // 6..10
-  const b = Math.floor(Math.random() * 5) + 4; // 4..8
+  const a = Math.floor(Math.random() * 5) + 6;
+  const b = Math.floor(Math.random() * 5) + 4;
   currentMathAnswer = a * b;
 
   document.getElementById('mathQuestion').textContent = `${a} × ${b} = ?`;
@@ -850,17 +1108,12 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.remove('hidden');
   clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => t.classList.add('hidden'), 2800);
+  toastTimeout = setTimeout(() => t.classList.add('hidden'), 3000);
 }
 
 // EVENT LISTENERS
 document.getElementById('closeModalBtn').addEventListener('click', closeMissionModal);
 document.getElementById('modalBackdrop').addEventListener('click', closeMissionModal);
-document.getElementById('timerToggleBtn').addEventListener('click', toggleTimer);
-document.getElementById('timerResetBtn').addEventListener('click', () => {
-  const m = MISSIONS.find((x) => x.id === currentMissionId);
-  setupTimer(m ? m.minutes : 15);
-});
 document.getElementById('completeMissionBtn').addEventListener('click', completeCurrentMission);
 
 document.getElementById('parentBtn').addEventListener('click', openParentModal);
@@ -894,12 +1147,12 @@ document.getElementById('startDateInput').addEventListener('change', (e) => {
 });
 
 document.getElementById('resetProgressBtn').addEventListener('click', () => {
-  if (confirm('Weet je zeker dat je alle voltooide missies wilt wissen?')) {
+  if (confirm('Weet je zeker dat je alle voltooide Schakel-dagen wilt wissen?')) {
     state.completed = [];
     saveState();
     renderAll();
     closeParentModal();
-    showToast('🗑️ Voortgang gereset naar Missie 1');
+    showToast('🗑️ Voortgang gereset naar Dag 1');
   }
 });
 
