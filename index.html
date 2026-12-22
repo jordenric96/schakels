@@ -2,15 +2,15 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#56a8e8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Schakel!" />
   <title>SCHAKEL! — 14-Daags Bluey Schaak-Avontuur</title>
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/jpeg" href="./icon.jpg" />
   <link rel="apple-touch-icon" href="./icon.jpg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -27,7 +27,7 @@
     <div class="hill hill-front"></div>
   </div>
 
-  <!-- HEADER -->
+  <!-- HOME HEADER -->
   <header class="hero">
     <div class="hero-top">
       <div class="brand">
@@ -39,7 +39,7 @@
       </div>
       <div class="header-actions">
         <button id="installBtn" class="icon-btn install-pill hidden" title="Installeer als app">
-          📲 Installeer App
+          📲 App zetten
         </button>
         <button id="parentBtn" class="icon-btn" title="Ouder-instellingen" aria-label="Ouder-instellingen">
           ⚙️
@@ -87,65 +87,153 @@
     <div id="missionsGrid" class="missions-grid"></div>
   </main>
 
-  <!-- ACTIVE MISSION MODAL -->
-  <div id="missionModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" id="modalBackdrop"></div>
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div>
-          <span id="mBadge" class="m-badge">DAG 01</span>
-          <span id="mDate" class="m-date">di 22 dec</span>
-        </div>
-        <button id="closeModalBtn" class="close-btn" aria-label="Sluiten">✕</button>
+  <!-- FULL-SCREEN 1: GAME BRIEFING (SPEL PER SPEL UITLEG) -->
+  <section id="briefingScreen" class="fullscreen-view hidden" role="dialog" aria-modal="true">
+    <header class="fs-topbar">
+      <button id="closeBriefingBtn" class="fs-btn-back" type="button">← Overzicht</button>
+      <div class="fs-day-meta">
+        <span id="bDayBadge" class="m-badge">DAG 01</span>
+        <span id="bDayDate" class="m-date">di 22 dec</span>
       </div>
+    </header>
 
-      <div class="modal-scroll">
+    <!-- STEPPER (SPEL 1 - SPEL 2 - SPEL 3) -->
+    <div class="stepper-wrap">
+      <div id="stepperBar" class="stepper-bar"></div>
+    </div>
+
+    <div class="briefing-scroll">
+      <div class="briefing-inner">
         <div class="mission-title-wrap">
-          <div id="mPieceIcon" class="big-piece">♜</div>
+          <div id="bPieceIcon" class="big-piece">♜</div>
           <div>
-            <h2 id="mTitle" class="modal-title"></h2>
-            <p id="mSubtitle" class="modal-subtitle"></p>
-            <span id="mDurationBadge" class="duration-pill">⏱️ 10–15 min totaal</span>
+            <span id="bStepCounter" class="step-kicker">SPEL 1 VAN 3</span>
+            <h2 id="bGameTitle" class="modal-title"></h2>
+            <span id="bDurationPill" class="duration-pill">⏱️ 6 minuten</span>
           </div>
         </div>
 
-        <!-- VISUAL MINI CHESSBOARD -->
+        <!-- SPECIFIC BOARD FOR THIS GAME -->
         <div class="board-section">
-          <div class="card-kicker">♟️ ZET HET SCHAKELBORD ZO KLAAR</div>
-          <div id="miniBoard" class="mini-board"></div>
-          <p id="mBoardCaption" class="board-caption"></p>
+          <div class="card-kicker">♟️ ZO ZET JE HET BORD KLAAR VOOR DIT SPEL</div>
+          <div id="bMiniBoard" class="mini-board"></div>
+          <p id="bBoardCaption" class="board-caption"></p>
         </div>
 
-        <!-- PER-GAME STEPS WITH INDIVIDUAL TIMERS -->
-        <div class="games-section">
-          <div class="card-kicker">🎲 DE SPELLETJES VAN VANDAAG: <span id="mGameName"></span></div>
-          <p class="timer-hint">Start voor elk spelletje apart de timer zodat jullie lekker op tempo blijven!</p>
-          <div id="mGameSteps" class="steps-list"></div>
+        <!-- HOW TO PLAY -->
+        <div class="info-block blue-accent">
+          <div class="card-kicker">🎲 HOE SPEEL JE DIT SPELLETJE?</div>
+          <p id="bHow" class="body-copy"></p>
         </div>
 
-        <!-- KID RULES -->
-        <div class="info-block green-accent">
-          <div class="card-kicker">💡 SLIMME EZELSBRUGGETJES</div>
-          <ul id="mTips" class="bullet-list"></ul>
-        </div>
-
-        <!-- WHY -->
+        <!-- WHY THIS GAME -->
         <div class="info-block orange-accent">
-          <div class="card-kicker">🧠 WAAROM DOEN WE DIT? (HET INZICHT)</div>
-          <p id="mWhy" class="body-copy"></p>
+          <div class="card-kicker">🧠 WAAROM DOEN WE DIT?</div>
+          <p id="bWhy" class="body-copy"></p>
         </div>
 
-        <!-- LEVEL 2 BONUS -->
-        <div class="info-block gold-accent">
-          <div class="card-kicker">⭐ SLIMME-PUP BONUS (EXTRA UITDAGING)</div>
-          <p id="mBonus" class="body-copy"></p>
+        <!-- TIP / BONUS -->
+        <div class="info-block green-accent">
+          <div class="card-kicker">💡 SLIMME-PUP TIP</div>
+          <p id="bTip" class="body-copy"></p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="fs-footer">
+      <button id="startGameBtn" class="btn-start-game" type="button">
+        ▶ START SPELLETJE!
+      </button>
+    </footer>
+  </section>
+
+  <!-- FULL-SCREEN 2: VISUAL CHESS-PIECE TIMER -->
+  <section id="playScreen" class="fullscreen-view play-screen hidden" role="dialog" aria-modal="true">
+    <div class="bluey-bg play-bg" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+    </div>
+
+    <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+    <header class="fs-topbar play-topbar">
+      <button id="exitPlayBtn" class="fs-btn-back" type="button">✕ Stop</button>
+      <div id="pHeaderPill" class="play-pill">DAG 01 • SPEL 1 VAN 3</div>
+      <button id="peekRulesBtn" class="fs-btn-peek" type="button">♟️ Bord &amp; Uitleg</button>
+    </header>
+
+    <div class="play-stage">
+      <div class="play-heading">
+        <h2 id="pGameTitle" class="play-title">Bluey-mannetjes vangen!</h2>
+        <p id="pMoodText" class="play-mood">Daar gaan we! Lekker Schakel spelen!</p>
+      </div>
+
+      <!-- VISUAL MOVING CHESS PIECE TRACK -->
+      <div class="track-card">
+        <div class="track-labels">
+          <span>START</span>
+          <span>FINISH</span>
+        </div>
+
+        <div class="visual-track" id="visualTrack">
+          <!-- Colored progress fill -->
+          <div id="trackFill" class="track-fill" style="width: 0%"></div>
+
+          <!-- Milestone stars along the path -->
+          <div class="milestone" style="left: 25%" data-ms="25">★</div>
+          <div class="milestone" style="left: 50%" data-ms="50">★</div>
+          <div class="milestone" style="left: 75%" data-ms="75">★</div>
+
+          <!-- Finish target (Bluey / Bingo / Crown) -->
+          <div id="trackGoal" class="track-goal">🏁</div>
+
+          <!-- Moving chess piece -->
+          <div id="movingRunner" class="moving-runner" style="left: 0%">
+            <div id="runnerPiece" class="runner-piece">♜</div>
+          </div>
+        </div>
+
+        <div class="parent-clock-row">
+          <span class="parent-clock-label">Tijd voor papa/mama:</span>
+          <span id="pSubtleClock" class="parent-clock-val">06:00</span>
         </div>
       </div>
 
-      <div class="modal-footer">
-        <button id="completeMissionBtn" class="btn-complete">
-          🎉 HOERA! VANDAAG VOLTOOID!
+      <!-- CONTROLS (PAUSE/RESUME OR NEXT GAME WHEN DONE) -->
+      <div class="play-controls">
+        <button id="playPauseBtn" class="btn-play-pause" type="button">⏸ Pauze</button>
+        <button id="nextAfterTimerBtn" class="btn-next-game hidden" type="button">
+          👉 NAAR VOLGENDE SPELLETJE!
         </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEEK OVERLAY (BORD & UITLEG TIJDENS HET SPELEN) -->
+  <div id="peekModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="peekBackdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span class="m-badge">♟️ BORD &amp; SPELREGELS</span>
+        <button id="closePeekBtn" class="close-btn" aria-label="Sluiten">✕</button>
+      </div>
+      <div class="modal-scroll">
+        <p class="peek-note">⏱️ De timer op de achtergrond loopt gewoon door!</p>
+        <div class="board-section">
+          <div id="peekMiniBoard" class="mini-board"></div>
+          <p id="peekBoardCaption" class="board-caption"></p>
+        </div>
+        <div class="info-block blue-accent">
+          <div class="card-kicker">🎲 HOE SPEEL JE DIT?</div>
+          <p id="peekHow" class="body-copy"></p>
+        </div>
+        <div class="info-block green-accent">
+          <div class="card-kicker">💡 TIP</div>
+          <p id="peekTip" class="body-copy"></p>
+        </div>
       </div>
     </div>
   </div>
@@ -155,7 +243,7 @@
     <div class="modal-backdrop" id="parentBackdrop"></div>
     <div class="modal-sheet small-sheet">
       <div class="modal-header">
-        <span class="m-badge">🔐 VOOR PAPA & MAMA</span>
+        <span class="m-badge">🔐 VOOR PAPA &amp; MAMA</span>
         <button id="closeParentBtn" class="close-btn" aria-label="Sluiten">✕</button>
       </div>
 
@@ -164,7 +252,7 @@
         <div id="mathQuestion" class="math-question">7 × 6 = ?</div>
         <div class="gate-row">
           <input id="mathAnswer" type="number" inputmode="numeric" placeholder="Antwoord..." class="bluey-input" />
-          <button id="unlockParentBtn" class="btn-small blue">Open</button>
+          <button id="unlockParentBtn" class="btn-small blue" type="button">Open</button>
         </div>
         <p id="mathError" class="error-text hidden">Oeps, probeer opnieuw!</p>
       </div>
@@ -172,11 +260,22 @@
       <div id="parentControls" class="parent-body hidden">
         <div class="setting-row">
           <div>
-            <strong>Dag-slot (1 spel per dag)</strong>
-            <p class="setting-desc">Zet uit om te testen of een extra dag in te halen. De vorige aflevering blijft wel verplicht.</p>
+            <strong>Dag-slot (1 dag per keer)</strong>
+            <p class="setting-desc">Zet uit om alvast verder te kijken of een gemiste dag in te halen. Vorige dag blijft wel verplicht.</p>
           </div>
           <label class="switch">
             <input type="checkbox" id="dateLockToggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Snelle test-timers (5 sec)</strong>
+            <p class="setting-desc">Handig om zelf even te testen hoe de bewegende schaakstuk-timer afloopt. Zet weer UIT als je echt speelt!</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="fastTestToggle" />
             <span class="slider"></span>
           </label>
         </div>
@@ -191,7 +290,7 @@
 
         <hr class="bluey-hr" />
 
-        <button id="resetProgressBtn" class="btn-danger">
+        <button id="resetProgressBtn" class="btn-danger" type="button">
           🗑️ Reset alle voortgang
         </button>
       </div>
@@ -201,10 +300,11 @@
   <!-- BLUEY CELEBRATION OVERLAY -->
   <div id="passedOverlay" class="passed-overlay hidden">
     <div class="passed-box">
-      <div class="passed-badge">🐾 SCHAKEL-AFLEVERING KLAAR! 🐾</div>
+      <div class="passed-badge">🐾 SCHAKEL-AFLEVERING VOLTOOID! 🐾</div>
       <div class="passed-title">HOERA!</div>
       <div class="passed-respect">Voor echt! ⭐</div>
       <div id="passedSub" class="passed-sub">Morgen wacht een nieuw avontuur!</div>
+      <button id="closePassedBtn" class="btn-passed-ok" type="button">Terug naar overzicht</button>
     </div>
   </div>
 
